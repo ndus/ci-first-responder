@@ -1,0 +1,56 @@
+# CI First Responder — example workflow.
+#
+# How to adopt this in your own repository:
+#   1. Copy this file into your repo's .github/workflows/ directory.
+#   2. Change `workflows: ["CI"]` below to the *name* of the workflow you
+#      want watched (the `name:` field of that workflow, e.g. "Tests").
+#   3. Replace `uses: ./` with the published action reference, e.g.
+#      `uses: ndus/ci-first-responder@v1` once this repo is pushed, or keep
+#      `uses: ./` if this whole project lives inside your repository.
+#   4. Add the secret LLM_API_KEY to your repo (Settings -> Secrets ->
+#      Actions) — or point llm-base-url at any OpenAI-compatible endpoint.
+#
+# In THIS repository the workflow dogfoods the local action (`uses: ./`).
+
+name: CI First Responder
+
+on:
+  workflow_run:
+    workflows: ["CI"] # <-- name of the workflow to watch for failures
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Workflow run ID to analyse"
+        required: true
+      sha:
+        description: "Head commit SHA of that run (optional)"
+        required: false
+        default: ""
+
+permissions:
+  actions: read # read job logs of the failed run
+  contents: read
+  issues: write # post the analysis comment
+  pull-requests: write
+
+jobs:
+  respond:
+    name: Analyse failed run
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out CI First Responder
+        uses: actions/checkout@v4
+
+      - name: Run CI First Responder
+        uses: ./
+        with:
+          run-id: ${{ github.event.workflow_run.id || inputs.run_id }}
+          sha: ${{ github.event.workflow_run.head_sha || inputs.sha }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          llm-base-url: "https://api.openai.com/v1"
+          llm-api-key: ${{ secrets.LLM_API_KEY }}
+          llm-model: "gpt-4o-mini"

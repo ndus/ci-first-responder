@@ -1,0 +1,57 @@
+2026-11-28T01:12:01.1023456Z Current runner version: '2.321.0'
+2026-11-28T01:12:01.1054321Z ##[group]Runner Image Provisioner
+2026-11-28T01:12:01.1055123Z Hosted Compute Agent
+2026-11-28T01:12:01.1055890Z Version: 20261120.456
+2026-11-28T01:12:01.1056543Z ##[endgroup]
+2026-11-28T01:12:01.3120987Z ##[group]Operating System
+2026-11-28T01:12:01.3121234Z Ubuntu
+2026-11-28T01:12:01.3121876Z 24.04.3
+2026-11-28T01:12:01.3122456Z LTS
+2026-11-28T01:12:01.3123012Z ##[endgroup]
+2026-11-28T01:12:02.4412098Z ##[group]Run actions/checkout@v4
+2026-11-28T01:12:02.4412876Z with:
+2026-11-28T01:12:02.4413456Z   fetch-depth: 1
+2026-11-28T01:12:02.8765432Z Syncing repository: clizt/shopapi
+2026-11-28T01:12:03.1029384Z ##[endgroup]
+2026-11-28T01:12:03.5512098Z ##[group]Run actions/setup-python@v5
+2026-11-28T01:12:03.5512876Z with:
+2026-11-28T01:12:03.5513456Z   python-version: 3.12
+2026-11-28T01:12:04.2093847Z Successfully set up CPython (3.12.7)
+2026-11-28T01:12:04.2094123Z ##[endgroup]
+2026-11-28T01:12:04.3301298Z ##[group]Run pip install -r requirements.txt
+2026-11-28T01:12:04.3301876Z pip install -r requirements.txt
+2026-11-28T01:12:04.3302456Z shell: /usr/bin/bash -e {0}
+2026-11-28T01:12:05.1029384Z Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+2026-11-28T01:12:05.5512098Z   Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+2026-11-28T01:12:06.1029384Z Collecting pytest==8.2.0 (from -r requirements.txt (line 2))
+2026-11-28T01:12:06.5512098Z   Downloading pytest-8.2.0-py3-none-any.whl (212 kB)
+2026-11-28T01:12:07.1029384Z Collecting werkzeug>=3.0.0 (from flask==3.0.3)
+2026-11-28T01:12:07.5512098Z   Downloading werkzeug-3.0.4-py3-none-any.whl (84 kB)
+2026-11-28T01:12:08.1029384Z Installing collected packages: werkzeug, pytest, flask
+2026-11-28T01:12:09.5512098Z Successfully installed flask-3.0.3 pytest-8.2.0 werkzeug-3.0.4
+2026-11-28T01:12:09.8765432Z ##[endgroup]
+2026-11-28T01:12:09.9901298Z ##[group]Run pytest -q
+2026-11-28T01:12:09.9901876Z pytest -q
+2026-11-28T01:12:09.9902456Z shell: /usr/bin/bash -e {0}
+2026-11-28T01:12:10.4412098Z platform linux -- Python 3.12.7, pytest-8.2.0, pluggy-1.5.0
+2026-11-28T01:12:10.4412876Z rootdir: /home/runner/work/shopapi/shopapi
+2026-11-28T01:12:10.4413456Z collected 24 items / 1 error
+2026-11-28T01:12:10.5512098Z
+2026-11-28T01:12:10.5512876Z ==================================== ERRORS ====================================
+2026-11-28T01:12:10.5513456Z ___________________ ERROR collecting tests/test_client.py ____________________
+2026-11-28T01:12:10.6601298Z ImportError while importing test module '/home/runner/work/shopapi/shopapi/tests/test_client.py'.
+2026-11-28T01:12:10.6601876Z Hint: make sure your test modules/packages have valid Python names.
+2026-11-28T01:12:10.6602456Z Traceback:
+2026-11-28T01:12:10.7701298Z /usr/lib/python3.12/importlib/__init__.py:215: in import_module
+2026-11-28T01:12:10.7701876Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-11-28T01:12:10.7702456Z tests/test_client.py:2: in <module>
+2026-11-28T01:12:10.8801298Z     from shopapi.client import ApiClient
+2026-11-28T01:12:10.8801876Z shopapi/client.py:3: in <module>
+2026-11-28T01:12:10.8802456Z     import requests
+2026-11-28T01:12:10.9901298Z E   ModuleNotFoundError: No module named 'requests'
+2026-11-28T01:12:10.9901876Z =========================== short test summary info ============================
+2026-11-28T01:12:10.9902456Z ERROR tests/test_client.py
+2026-11-28T01:12:11.1023456Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2026-11-28T01:12:11.1024123Z 1 error in 0.42s
+2026-11-28T01:12:11.2093847Z ##[endgroup]
+2026-11-28T01:12:11.3120987Z ##[error]Process completed with exit code 1.

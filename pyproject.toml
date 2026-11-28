@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ci-first-responder"
+version = "0.1.0"
+description = "An agent that triages failed GitHub CI runs: extracts the key error, asks an LLM for the root cause, and posts a structured fix suggestion on the PR."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "clizt" }]
+keywords = ["ci", "github-actions", "agent", "devtools", "llm"]
+dependencies = []
+
+[project.scripts]
+ci-first-responder = "ci_first_responder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
