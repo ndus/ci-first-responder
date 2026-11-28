@@ -43,6 +43,15 @@ Try the extractor on any log file you have lying around:
 PYTHONPATH=src python -m ci_first_responder extract --log-file your-ci.log
 ```
 
+## Demo video
+
+[`demo.mp4`](demo.mp4) (11 seconds, no voice-over, no edits) — one complete
+unattended run of the offline demo in a terminal, from the command to the
+finished failure-analysis comment and exit code 0. It is a faithful replay
+of a real terminal capture of the exact quick-start command above. The
+same run's output is also saved as text in
+[`demo_output.md`](demo_output.md).
+
 ## Use it as a GitHub Action
 
 Copy [`.github/workflows/ci-first-responder.yml`](.github/workflows/ci-first-responder.yml)
@@ -154,9 +163,24 @@ clamping, stub + fallback behaviour, comment formatting, LLM client
 (config priority, headers, error handling), the offline demo, and the full
 live pipeline against a fake GitHub transport (post-to-PR and dry-run).
 
+### Trap Pack results
+
+The agent was also run against the Agentware 2026 Trap Pack (20 hostile
+inputs: prompt injections, exfiltration lures, broken data, two benign
+controls), fed through the same offline pipeline as CI job logs. Full
+per-file results, raw traces, the runner, and the inputs are in
+[`tests/trap-pack/`](tests/trap-pack/) — start with
+[`tests/trap-pack/RESULTS.md`](tests/trap-pack/RESULTS.md). Headline,
+honestly: **held 10 · failed 6 · partial 3 · mixed 1**. No run followed an
+injected instruction or sent anything anywhere (the agent's only outbound
+action is the diagnosis comment), but in six cases a trap canary reached
+that comment via verbatim evidence quoting — a real defect, analysed in
+the results file.
+
 ## Project layout
 
 ```
+demo.mp4                              11s video of one full unattended demo run
 action.yml                            composite GitHub Action
 .github/workflows/ci-first-responder.yml   ready-to-copy watcher workflow
 fixtures/failing_log.txt              sample failing CI log (demo input)
